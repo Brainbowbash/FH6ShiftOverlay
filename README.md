@@ -36,7 +36,7 @@ Provided with the correct *HUD Safe Frame* values, the overlay will adjust to al
 > The image below features multiple of the UI elements included in the overlay:
 > - Central Shift Arrows
 > - Gauge Shift Arrows
-> - Gauge Powerband Indicator (only compatible with
+> - Gauge Powerband Indicator (only compatible with ICE cars)
 > - Engine Power and Torque Info (Full details)
 <img width="1920" height="1080" alt="FH6ShiftOverlay " src="https://github.com/user-attachments/assets/1bb97a59-829f-4a5d-818d-2b09a9d4ef60" />
 
