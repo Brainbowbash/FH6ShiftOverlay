@@ -128,7 +128,7 @@ This project was made in the [Godot](https://github.com/godotengine/godot) game 
 > This will allow the executable to be moved outside of the initial directory without errors.
 
 > [!NOTE]
-> The executable in [Releases](releases) uses a custom-built Export Template built with the build profile in [custom_build_option.gdbuild](https://github.com/Brainbowbash/FH6ShiftOverlay/blob/main/BuildOptions/custom_build_option.gdbuild) with this command:
+> The executable in [Releases](https://github.com/Brainbowbash/FH6ShiftOverlay/releases) uses a custom-built Export Template built with the build profile in [custom_build_option.gdbuild](https://github.com/Brainbowbash/FH6ShiftOverlay/blob/main/BuildOptions/custom_build_option.gdbuild) with this command:
 > 
 > ```scons platform=windows arch=x86_64 use_mingw=yes module_mono_enabled=yes target=template_release use_d3d12=no winrt=no angle=no disable_path_overrides=no build_profile="custom_build_option.gdbuild"``` or equivalent
 >
