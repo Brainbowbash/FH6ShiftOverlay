@@ -46,7 +46,7 @@ Provided with the correct *HUD Safe Frame* values, the overlay will adjust to al
 As the overlay will dynamically adjust to the FH6 window, it is compatible with any resolution and any refresh rate, automatically adapting to the contents of the game.
 
 ## Installation
-To install the overlay, download the overlay from the [Releases](releases) page and extract the .exe file from the downloaded .zip file.
+To install the overlay, download the overlay from the [releases](https://github.com/Brainbowbash/FH6ShiftOverlay/releases) page and extract the .exe file from the downloaded .zip file.
 > [!WARNING]
 > When running the application, Windows Defender SmartScreen may trigger, as the program is not signed.
 > 
