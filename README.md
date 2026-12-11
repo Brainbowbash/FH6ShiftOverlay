@@ -32,6 +32,7 @@ in addition to the car being driven in all gears.
 ## Overlay Visuals
 **FH6ShiftOverlay** features several, simplistic UI elements. Every overlay UI element is optional and can be disabled individually.
 Provided with the correct *HUD Safe Frame* values, the overlay will adjust to align with the in-game HUD.
+Shift Arrows can be tweaked between 3 different styles, which give varying information on when to shift.
 
 > The image below features multiple of the UI elements included in the overlay:
 > - Central Shift Arrows
@@ -115,8 +116,8 @@ The data is accumulated over time to build an approximation of the current car's
 This project was made in the [Godot](https://github.com/godotengine/godot) game engine version 4.7.2.stable.mono using .NET 8.0.
 
 1. Download and unzip the source code
-2. If necessary, download or build [Godot 4.7.2 .NET version or above](https://godotengine.org/download/archive/4.7.2-stable/)
-3. If necessary, download and install [.NET 8.0 or above](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+2. If necessary, download or build [Godot 4.8 .NET version or above](https://godotengine.org/download/archive/4.8-stable/)
+3. If necessary, download and install [.NET 10.0 or above](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 4. Open the Godot game engine and import the project
 5. Build the project once with Alt+B or press the Build button.
 6. Select Project -> Export... -> Add... -> Windows Desktop
@@ -130,7 +131,7 @@ This project was made in the [Godot](https://github.com/godotengine/godot) game 
 > [!NOTE]
 > The executable in [Releases](https://github.com/Brainbowbash/FH6ShiftOverlay/releases) uses a custom-built Export Template built with the build profile in [custom_build_option.gdbuild](https://github.com/Brainbowbash/FH6ShiftOverlay/blob/main/BuildOptions/custom_build_option.gdbuild) with this command:
 > 
-> ```scons platform=windows arch=x86_64 use_mingw=yes module_mono_enabled=yes target=template_release use_d3d12=no winrt=no angle=no disable_path_overrides=no build_profile="custom_build_option.gdbuild"``` or equivalent
+> ```scons platform=windows arch=x86_64 use_mingw=yes module_mono_enabled=yes target=template_release d3d12=no winrt=no angle=no disable_path_overrides=no build_profile="custom_build_option.gdbuild"``` or equivalent
 >
 > [More information about building custom Export Templates](https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_windows.html#creating-windows-export-templates)
 
