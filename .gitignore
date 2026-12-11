@@ -4,5 +4,6 @@
 *.exe
 *.pck
 *.zip
+*.old
 
 export_presets.cfg

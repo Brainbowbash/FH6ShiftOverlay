@@ -379,6 +379,67 @@ popup/item_0/id = 0
 popup/item_1/text = "Foot Pounds (ft-lb)"
 popup/item_1/id = 1
 
+[node name="Option6" type="MarginContainer" parent="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer" unique_id=786352951]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option6" unique_id=818877329]
+layout_mode = 2
+tooltip_text = "Style of the Arrow for the Shift Indicator
+
+Simple - Arrows Show/Hide when it is optimal
+to shift in a particular direction.
+
+Two-Segment - Arrows have two segments
+to help anticipate when to shift.
+
+Fade - Arrows will fade in as the need to
+shift becomes more necessary.
+"
+
+[node name="VBoxContainer" type="HBoxContainer" parent="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option6/PanelContainer" unique_id=176485671]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option6/PanelContainer/VBoxContainer" unique_id=2022994225]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Label" type="Label" parent="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option6/PanelContainer/VBoxContainer/MarginContainer" unique_id=1835947004]
+layout_mode = 2
+text = "Shift Indicator Arrow Style"
+
+[node name="MarginContainer2" type="MarginContainer" parent="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option6/PanelContainer/VBoxContainer" unique_id=1968589890]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option6/PanelContainer/VBoxContainer/MarginContainer2" unique_id=1551811887]
+layout_mode = 2
+
+[node name="ArrowStyle" type="OptionButton" parent="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option6/PanelContainer/VBoxContainer/MarginContainer2/PanelContainer" unique_id=1312060041]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+selected = 0
+allow_reselect = true
+item_count = 3
+popup/item_0/text = "Simple"
+popup/item_0/id = 0
+popup/item_1/text = "Two-Segment"
+popup/item_1/id = 1
+popup/item_2/text = "Fade"
+popup/item_2/id = 2
+
 [node name="Data Out" type="MarginContainer" parent="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer" unique_id=856828905]
 layout_mode = 2
 theme_override_constants/margin_left = 10
@@ -649,6 +710,7 @@ script = ExtResource("5_df05h")
 [connection signal="item_selected" from="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option3/PanelContainer/VBoxContainer/MarginContainer2/PanelContainer/DisplayRevGaugeEnginePowerInfo" to="." method="_DisplayRevGaugeEnginePowerInfo"]
 [connection signal="item_selected" from="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option4/PanelContainer/VBoxContainer/MarginContainer2/PanelContainer/PowerUnit" to="." method="_PowerUnit"]
 [connection signal="item_selected" from="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option5/PanelContainer/VBoxContainer/MarginContainer2/PanelContainer/TorqueUnit" to="." method="_TorqueUnit"]
+[connection signal="item_selected" from="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Display/PanelContainer/VBoxContainer/Option6/PanelContainer/VBoxContainer/MarginContainer2/PanelContainer/ArrowStyle" to="." method="_ArrowStyle"]
 [connection signal="EntryCommitted" from="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Data Out/PanelContainer/VBoxContainer/MarginContainer6/PanelContainer/VBoxContainer/MarginContainer2/PanelContainer/DataOutIPAddress" to="." method="_DataOutIPAddressValue"]
 [connection signal="PortCommitted" from="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/Data Out/PanelContainer/VBoxContainer/MarginContainer7/PanelContainer/VBoxContainer/MarginContainer2/PanelContainer/DataOutIPPort" to="." method="_DataOutIPPortValue"]
 [connection signal="PortCommitted" from="GUI/VBoxContainer/Settings/ScrollContainer/VBoxContainer/HUD Safe Frame/PanelContainer/VBoxContainer/MarginContainer8/PanelContainer/VBoxContainer/MarginContainer2/PanelContainer/HUDSafeFrameHorizontal" to="." method="_HUDSafeFrameHorizontalValue"]

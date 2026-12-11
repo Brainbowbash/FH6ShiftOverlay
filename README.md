@@ -14,6 +14,8 @@
 > "Forza", "Forza Horizon" and related logos are registered trademarks of Microsoft Corporation.
 >
 > This project uses the system-default Sans-Serif font. This project does not package or distribute fonts.
+>
+> The overlay does not read or modify game memory as it is an external tool reliant on the data that the game explicitly feeds to the overlay.
 
 ## Informative Overlay for Forza Horizon 6
 **FH6ShiftOverlay** is an informative, minimalist overlay for the open-world racing game **Forza Horizon 6**, featuring essential shift-point information catered to each car.
@@ -30,11 +32,12 @@ in addition to the car being driven in all gears.
 ## Overlay Visuals
 **FH6ShiftOverlay** features several, simplistic UI elements. Every overlay UI element is optional and can be disabled individually.
 Provided with the correct *HUD Safe Frame* values, the overlay will adjust to align with the in-game HUD.
+Shift Arrows can be tweaked between 3 different styles, which give varying information on when to shift.
 
 > The image below features multiple of the UI elements included in the overlay:
 > - Central Shift Arrows
 > - Gauge Shift Arrows
-> - Gauge Powerband Indicator (only compatible with
+> - Gauge Powerband Indicator (only compatible with ICE cars)
 > - Engine Power and Torque Info (Full details)
 <img width="1920" height="1080" alt="FH6ShiftOverlay " src="https://github.com/user-attachments/assets/1bb97a59-829f-4a5d-818d-2b09a9d4ef60" />
 
@@ -44,7 +47,7 @@ Provided with the correct *HUD Safe Frame* values, the overlay will adjust to al
 As the overlay will dynamically adjust to the FH6 window, it is compatible with any resolution and any refresh rate, automatically adapting to the contents of the game.
 
 ## Installation
-To install the overlay, download the overlay from the [Releases](releases) page and extract the .exe file from the downloaded .zip file.
+To install the overlay, download the overlay from the [releases](https://github.com/Brainbowbash/FH6ShiftOverlay/releases) page and extract the .exe file from the downloaded .zip file.
 > [!WARNING]
 > When running the application, Windows Defender SmartScreen may trigger, as the program is not signed.
 > 
@@ -110,11 +113,11 @@ The data is accumulated over time to build an approximation of the current car's
 > Shift through all the gears in the car. The overlay doesn't know about gears that you haven't shifted to, and will thus be unable to provide shift-points for particular gears, defaulting to the highest RPM.
 
 ## Build Instructions
-This project was made in the [Godot](https://github.com/godotengine/godot) game engine version 4.7.2.stable.mono using .NET 8.0.
+This project was made in the [Godot](https://github.com/godotengine/godot) game engine version 4.8.stable.mono using .NET 10.0.
 
 1. Download and unzip the source code
-2. If necessary, download or build [Godot 4.7.2 .NET version or above](https://godotengine.org/download/archive/4.7.2-stable/)
-3. If necessary, download and install [.NET 8.0 or above](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+2. If necessary, download or build [Godot 4.8 .NET version or above](https://godotengine.org/download/archive/4.8-stable/)
+3. If necessary, download and install [.NET 10.0 or above](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 4. Open the Godot game engine and import the project
 5. Build the project once with Alt+B or press the Build button.
 6. Select Project -> Export... -> Add... -> Windows Desktop
@@ -126,9 +129,9 @@ This project was made in the [Godot](https://github.com/godotengine/godot) game 
 > This will allow the executable to be moved outside of the initial directory without errors.
 
 > [!NOTE]
-> The executable in [Releases](releases) uses a custom-built Export Template built with the build profile in [custom_build_option.gdbuild](https://github.com/Brainbowbash/FH6ShiftOverlay/blob/main/BuildOptions/custom_build_option.gdbuild) with this command:
+> The executable in [Releases](https://github.com/Brainbowbash/FH6ShiftOverlay/releases) uses a custom-built Export Template built with the build profile in [custom_build_option.gdbuild](https://github.com/Brainbowbash/FH6ShiftOverlay/blob/main/BuildOptions/custom_build_option.gdbuild) with this command:
 > 
-> ```scons platform=windows arch=x86_64 use_mingw=yes module_mono_enabled=yes target=template_release use_d3d12=no winrt=no angle=no disable_path_overrides=no build_profile="custom_build_option.gdbuild"``` or equivalent
+> ```scons platform=windows arch=x86_64 use_mingw=yes module_mono_enabled=yes target=template_release d3d12=no winrt=no angle=no disable_path_overrides=no build_profile="custom_build_option.gdbuild"``` or equivalent
 >
 > [More information about building custom Export Templates](https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_windows.html#creating-windows-export-templates)
 

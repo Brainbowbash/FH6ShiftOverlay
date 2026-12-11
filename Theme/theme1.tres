@@ -9,6 +9,7 @@
 
 [sub_resource type="SystemFont" id="SystemFont_eiy7p"]
 font_names = PackedStringArray("Sans-Serif")
+subpixel_positioning = 0
 multichannel_signed_distance_field = true
 
 [sub_resource type="DPITexture" id="DPITexture_utlex"]
@@ -53,6 +54,7 @@ base_scale = 2.0
 
 [sub_resource type="SystemFont" id="SystemFont_qurgd"]
 font_names = PackedStringArray("Sans-Serif")
+subpixel_positioning = 0
 multichannel_signed_distance_field = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wk8v0"]

@@ -85,6 +85,11 @@ public partial class MainMenu : Control
 		Config.PersistentStorage.TorqueUnit.Value = type;
 	}
 
+	private void _ArrowStyle(Enums.ArrowStyleType type)
+	{
+		Config.PersistentStorage.ArrowStyle.Value = type;
+	}
+
 	private void _DataOutIPAddressValue(string address)
 	{
 		Config.PersistentStorage.DataOutIPAddress.Value = address;

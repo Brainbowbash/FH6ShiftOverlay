@@ -20,6 +20,12 @@ public enum PowerCurveOverlayType
 	Full = 2
 }
 
+public enum ArrowStyleType
+{
+	Simple = 0,
+	Two_Segment = 1,
+	Fade = 2
+}
 
 static public class UnitConversion
 {

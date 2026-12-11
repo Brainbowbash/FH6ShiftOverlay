@@ -119,6 +119,9 @@ public partial class OverlayMaster : Control
 
 		FullPowerDisplay.SetUnits(Config.PersistentStorage.PowerUnit.Value, Config.PersistentStorage.TorqueUnit.Value);
 		SimplePowerDisplay.SetUnits(Config.PersistentStorage.PowerUnit.Value);
+		
+		CentralShiftIndicator.SetArrowStyle(Config.PersistentStorage.ArrowStyle.Value);
+		RevGaugeShiftIndicator.SetArrowStyle(Config.PersistentStorage.ArrowStyle.Value);
 
 		switch (Config.PersistentStorage.DisplayRevGaugeEnginePowerInfo.Value)
 		{

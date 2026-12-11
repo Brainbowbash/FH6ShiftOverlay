@@ -8,8 +8,25 @@
 [ext_resource type="Script" uid="uid://dw88iw1laxwph" path="res://Scripts/OverlayFrontendScripts/ShiftIndicator.cs" id="4_sfl0s"]
 [ext_resource type="Shader" uid="uid://0i1dppp47uun" path="res://Shaders/LineFadingGauge.gdshader" id="6_5beq7"]
 [ext_resource type="Shader" uid="uid://bq66l8r2ucpgy" path="res://Shaders/SimplePowerGrid.gdshader" id="6_ux5wp"]
+[ext_resource type="Shader" uid="uid://13xa0s4naua6" path="res://Shaders/ShiftArrowFade.gdshader" id="7_dmmtm"]
 [ext_resource type="Script" uid="uid://b82ioegrj5oag" path="res://Scripts/OverlayFrontendScripts/FullPowerDisplay.cs" id="7_ltlgu"]
 [ext_resource type="Script" uid="uid://84jrttva2s3d" path="res://Scripts/OverlayFrontendScripts/SimplePowerDisplay.cs" id="7_vecrq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_df05h"]
+shader = ExtResource("7_dmmtm")
+shader_parameter/fade_sharpness = 200.0
+shader_parameter/shift_amount = 1.0
+shader_parameter/opacity_threshold = 0.9
+shader_parameter/lower_opacity = 0.2
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_vlp6x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlp6x"]
+shader = ExtResource("7_dmmtm")
+shader_parameter/fade_sharpness = 200.0
+shader_parameter/shift_amount = 1.0
+shader_parameter/opacity_threshold = 0.9
+shader_parameter/lower_opacity = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3xpcn"]
 shader = ExtResource("6_5beq7")
@@ -84,14 +101,38 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="ShiftUpArrow" type="Polygon2D" parent="HUD/Center/CentralShiftIndicator/Arrows" unique_id=400663452]
-visible = false
+material = SubResource("ShaderMaterial_df05h")
 color = Color(0.7921569, 1, 0.007843138, 1)
+texture = SubResource("CanvasTexture_vlp6x")
 polygon = PackedVector2Array(-16, -6, 0, -22, 16, -6)
+uv = PackedVector2Array(0, 0, 0, 1, 1, 0)
 
 [node name="ShiftDownArrow" type="Polygon2D" parent="HUD/Center/CentralShiftIndicator/Arrows" unique_id=2112773586]
+material = SubResource("ShaderMaterial_vlp6x")
+color = Color(1, 0, 0.53333336, 1)
+texture = SubResource("CanvasTexture_vlp6x")
+polygon = PackedVector2Array(-16, 6, 0, 22, 16, 6)
+uv = PackedVector2Array(0, 0, 0, 1, 1, 0)
+
+[node name="ShiftUpArrowCompositeHigh" type="Polygon2D" parent="HUD/Center/CentralShiftIndicator/Arrows" unique_id=1678773337]
+visible = false
+color = Color(0.7921569, 1, 0.007843138, 1)
+polygon = PackedVector2Array(-8, -14, 0, -22, 8, -14)
+
+[node name="ShiftUpArrowCompositeLow" type="Polygon2D" parent="HUD/Center/CentralShiftIndicator/Arrows" unique_id=277711393]
+visible = false
+color = Color(0.7921569, 1, 0.007843138, 1)
+polygon = PackedVector2Array(-16, -6, -11, -11, 11, -11, 16, -6)
+
+[node name="ShiftDownArrowCompositeHigh" type="Polygon2D" parent="HUD/Center/CentralShiftIndicator/Arrows" unique_id=1609797728]
 visible = false
 color = Color(1, 0, 0.53333336, 1)
-polygon = PackedVector2Array(-16, 6, 0, 22, 16, 6)
+polygon = PackedVector2Array(-8, 14, 0, 22, 8, 14)
+
+[node name="ShiftDownArrowCompositeLow" type="Polygon2D" parent="HUD/Center/CentralShiftIndicator/Arrows" unique_id=1904747584]
+visible = false
+color = Color(1, 0, 0.53333336, 1)
+polygon = PackedVector2Array(-16, 6, -11, 11, 11, 11, 16, 6)
 
 [node name="BottomRight" type="Control" parent="HUD" unique_id=625691287]
 layout_mode = 2
@@ -129,12 +170,38 @@ grow_horizontal = 0
 grow_vertical = 0
 
 [node name="ShiftUpArrow" type="Polygon2D" parent="HUD/BottomRight/RevGaugeShiftIndicator/Arrows" unique_id=2009345507]
+material = SubResource("ShaderMaterial_df05h")
 color = Color(0.7921569, 1, 0.007843138, 1)
+texture = SubResource("CanvasTexture_vlp6x")
 polygon = PackedVector2Array(-16, -6, 0, -22, 16, -6)
+uv = PackedVector2Array(0, 0, 0, 1, 1, 0)
 
 [node name="ShiftDownArrow" type="Polygon2D" parent="HUD/BottomRight/RevGaugeShiftIndicator/Arrows" unique_id=671050923]
+material = SubResource("ShaderMaterial_vlp6x")
 color = Color(1, 0, 0.53333336, 1)
+texture = SubResource("CanvasTexture_vlp6x")
 polygon = PackedVector2Array(-16, 6, 0, 22, 16, 6)
+uv = PackedVector2Array(0, 0, 0, 1, 1, 0)
+
+[node name="ShiftUpArrowCompositeHigh" type="Polygon2D" parent="HUD/BottomRight/RevGaugeShiftIndicator/Arrows" unique_id=1298308822]
+visible = false
+color = Color(0.7921569, 1, 0.007843138, 1)
+polygon = PackedVector2Array(-8, -14, 0, -22, 8, -14)
+
+[node name="ShiftUpArrowCompositeLow" type="Polygon2D" parent="HUD/BottomRight/RevGaugeShiftIndicator/Arrows" unique_id=1513231885]
+visible = false
+color = Color(0.7921569, 1, 0.007843138, 1)
+polygon = PackedVector2Array(-16, -6, -11, -11, 11, -11, 16, -6)
+
+[node name="ShiftDownArrowCompositeHigh" type="Polygon2D" parent="HUD/BottomRight/RevGaugeShiftIndicator/Arrows" unique_id=1630598349]
+visible = false
+color = Color(1, 0, 0.53333336, 1)
+polygon = PackedVector2Array(-8, 14, 0, 22, 8, 14)
+
+[node name="ShiftDownArrowCompositeLow" type="Polygon2D" parent="HUD/BottomRight/RevGaugeShiftIndicator/Arrows" unique_id=502301228]
+visible = false
+color = Color(1, 0, 0.53333336, 1)
+polygon = PackedVector2Array(-16, 6, -11, 11, 11, 11, 16, 6)
 
 [node name="SimplePowerDisplay" type="Control" parent="HUD/BottomRight" unique_id=1446904165]
 anchors_preset = 0

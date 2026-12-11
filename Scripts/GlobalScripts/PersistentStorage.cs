@@ -136,6 +136,7 @@ public partial class PersistentStorage : Node
 	public static ConfigProperty<Enums.PowerCurveOverlayType> DisplayRevGaugeEnginePowerInfo;
 	public static ConfigProperty<Enums.PowerUnitType> PowerUnit;
 	public static ConfigProperty<Enums.TorqueUnitType> TorqueUnit;
+	public static ConfigProperty<Enums.ArrowStyleType> ArrowStyle;
 
 	public static ConfigProperty<string> DataOutIPAddress;
 	public static ConfigProperty<int> DataOutIPPort;
@@ -161,6 +162,8 @@ public partial class PersistentStorage : Node
 
 		PowerUnit = new ConfigProperty<Enums.PowerUnitType>("Overlay Display", "PowerUnit", Enums.PowerUnitType.ImperialHP, configuration, ConfigProperties);
 		TorqueUnit = new ConfigProperty<Enums.TorqueUnitType>("Overlay Display", "TorqueUnit", Enums.TorqueUnitType.NewtonMeters, configuration, ConfigProperties);
+
+		ArrowStyle = new ConfigProperty<Enums.ArrowStyleType>("Overlay Display", "ArrowStyle", Enums.ArrowStyleType.Simple, configuration, ConfigProperties);
 
 		DataOutIPAddress = new ConfigProperty<string>("Data Out", "DataOutIPAddress", "127.0.0.1", configuration, ConfigProperties, (string address) => (completeIPAddressRegex.Search(address) is not null));
 		DataOutIPPort = new ConfigProperty<int>("Data Out", "DataOutIPPort", 8000, configuration, ConfigProperties, (int port) => (port >= 0 && port < 65536));

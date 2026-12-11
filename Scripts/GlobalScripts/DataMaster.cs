@@ -15,7 +15,7 @@ public partial class DataMaster : Node
 
 	static public (float lowerRPMNormalised, float upperRPMNormalised, bool upperPowerbandCertain) PowerbandNormalised { get { return (_shiftDownRPM / _gaugeMaxRPM, _shiftUpRPM / _gaugeMaxRPM, _upperPowerbandCertain); } }
 
-	static public int ShiftDirection { get { return _shiftDirection; } }
+	static public float ShiftDirection { get { return _shiftDirection; } }
 
 	static public float HighestPowerReading
 	{
@@ -92,7 +92,7 @@ public partial class DataMaster : Node
 	static private (float RPMNormalised, float Power, float Torque)[] _engineCurveNormalised = new (float, float, float)[64];
 
 	static private bool gearChanged = false;
-	static private int _shiftDirection = 0;
+	static private float _shiftDirection = 0;
 	static private bool _inMenu = false;
 	static private bool _upperPowerbandCertain = false;
 	
@@ -329,22 +329,14 @@ public partial class DataMaster : Node
 				PowerbandChange();
 			}
 
-			int shiftDirection = 0;
+			float shiftDirection = 0f;
 
 			if (_gear != 0 && _gear != 11)
 			{
-				if ((_highestRPM - _currentRPM < 200) && _gear != 10 && gearRatios[_gear] != 0f)
-				{
-					shiftDirection = 1;
-				}
-				else if (_currentRPM > _shiftUpRPM && _gear != 10)
-				{
-					shiftDirection = 1;
-				}
-				else if (_currentRPM < _shiftDownRPM && _gear != 1)
-				{
-					shiftDirection = -1;
-				}
+				float upperBound = _gear == 10 ? 0f : 1.1f;
+				float lowerBound = _gear == 1 ? 0f : -1.1f;
+
+				shiftDirection = Mathf.Clamp(Mathf.Remap(_currentRPM, _shiftDownRPM, _shiftUpRPM, -1f, 1f), lowerBound, upperBound);
 			}
 
 			if (_shiftDirection != shiftDirection)
