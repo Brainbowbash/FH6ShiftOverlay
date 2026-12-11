@@ -113,7 +113,7 @@ The data is accumulated over time to build an approximation of the current car's
 > Shift through all the gears in the car. The overlay doesn't know about gears that you haven't shifted to, and will thus be unable to provide shift-points for particular gears, defaulting to the highest RPM.
 
 ## Build Instructions
-This project was made in the [Godot](https://github.com/godotengine/godot) game engine version 4.7.2.stable.mono using .NET 8.0.
+This project was made in the [Godot](https://github.com/godotengine/godot) game engine version 4.8.stable.mono using .NET 10.0.
 
 1. Download and unzip the source code
 2. If necessary, download or build [Godot 4.8 .NET version or above](https://godotengine.org/download/archive/4.8-stable/)
